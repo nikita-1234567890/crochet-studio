@@ -1,0 +1,181 @@
+{
+ "settings": {
+  "brand": "crochet_magic",
+  "owner": "Nikita",
+  "tagline": "Handmade with love, one stitch at a time",
+  "heroKicker": "Handcrafted in Gujarat",
+  "heroTitle": "Soft, slow-made crochet for everyday joy",
+  "heroText": "Every piece is made by hand, to your size, in small batches. Choose a design, tell us your measurements, and we will stitch it just for you.",
+  "whatsapp": "919408308037",
+  "phoneDisplay": "+91 94083 08037",
+  "email": "savannikita@gmail.com",
+  "instagram": "https://www.instagram.com/crochet_megic.101",
+  "city": "Gujarat, India",
+  "currency": "₹",
+  "hero": "media/hero-8ee04e.jpg",
+  "about": "media/about-de617b.jpg",
+  "aboutTitle": "Made by hand, in small batches",
+  "aboutText": "crochet_magic is Nikita's little studio of handmade bags, amigurumi and babywear. Every piece is crocheted by hand with soft cotton yarn, checked stitch by stitch, and packed with care before it travels to you. Custom sizes and colours are always welcome — just send a message on WhatsApp or Instagram.",
+  "deliveryNote": "Pan-India shipping · Custom sizes welcome · Made to order in 5–10 days",
+  "videoUrl": ""
+ },
+ "products": [
+  {
+   "id": "boho-bag",
+   "name": "Boho Shoulder Bag",
+   "category": "Bags",
+   "price": 1850,
+   "mrp": 2200,
+   "images": [
+    "media/boho-bag-0-3613fb.jpg"
+   ],
+   "video": "",
+   "height": "28 cm",
+   "width": "24 cm",
+   "stitching": "Double crochet, hand-stitched lining",
+   "material": "100% cotton macramé yarn",
+   "colour": "Natural beige with terracotta stripe",
+   "care": "Hand wash cold, dry flat in shade",
+   "madeIn": "7–9 days",
+   "description": "A roomy everyday shoulder bag with a soft slouch and a hand-stitched cotton lining. Holds a phone, wallet, water bottle and a small diary with room to spare. Strap length can be adjusted on request.",
+   "featured": true,
+   "available": true,
+   "tags": [
+    "Bestseller"
+   ],
+   "trending": false,
+   "createdAt": "2026-11-26T10:32:44.443295Z"
+  },
+  {
+   "id": "sunshine-tote",
+   "name": "Sunshine Tote",
+   "category": "Bags",
+   "price": 2450,
+   "mrp": 2900,
+   "images": [
+    "media/sunshine-tote-0-cc45b9.jpg",
+    "media/sunshine-tote-1-1c2717.jpg"
+   ],
+   "video": "",
+   "height": "34 cm",
+   "width": "32 cm",
+   "stitching": "Tight single crochet base, reinforced handles",
+   "material": "Cotton rope yarn",
+   "colour": "Mustard with ivory handles",
+   "care": "Spot clean or gentle hand wash",
+   "madeIn": "8–10 days",
+   "description": "A structured market tote that keeps its shape even when full. Reinforced base and double-layer handles make it strong enough for books, groceries or a laptop.",
+   "featured": true,
+   "available": true,
+   "tags": [],
+   "trending": false,
+   "createdAt": "2026-11-26T06:32:44.443295Z"
+  },
+  {
+   "id": "cuddle-bunny",
+   "name": "Cuddle Bunny Amigurumi",
+   "category": "Amigurumi",
+   "price": 950,
+   "mrp": 1200,
+   "images": [
+    "media/cuddle-bunny-0-93171c.jpg",
+    "media/cuddle-bunny-1-6819e0.jpg"
+   ],
+   "video": "",
+   "height": "22 cm",
+   "width": "12 cm",
+   "stitching": "Amigurumi spiral stitch, safety eyes",
+   "material": "Baby-soft acrylic yarn, hypoallergenic fill",
+   "colour": "Ivory with blush pink ears",
+   "care": "Surface wash only",
+   "madeIn": "5–7 days",
+   "description": "A huggable handmade bunny with floppy ears and safety-fixed eyes. Safe for children above 3 years and a favourite baby-shower gift. Name embroidery on the ear is free.",
+   "featured": true,
+   "available": true,
+   "tags": [
+    "Gift"
+   ],
+   "trending": true,
+   "createdAt": "2026-11-24T09:32:44.443295Z"
+  },
+  {
+   "id": "ivory-cardigan",
+   "name": "Ivory Baby Cardigan",
+   "category": "Clothing",
+   "price": 2100,
+   "mrp": 2600,
+   "images": [
+    "media/ivory-cardigan-0-e7af56.jpg",
+    "media/ivory-cardigan-1-e716f6.jpg"
+   ],
+   "video": "",
+   "height": "26 cm",
+   "width": "24 cm",
+   "stitching": "Raglan yoke, wooden buttons",
+   "material": "Soft anti-pill cotton blend",
+   "colour": "Ivory with wooden buttons",
+   "care": "Hand wash cold, dry flat",
+   "madeIn": "9–12 days",
+   "description": "A soft, breathable cardigan for 0–6 months with a raglan yoke and smooth wooden buttons. Made to your baby's chest and length measurements at no extra cost.",
+   "featured": true,
+   "available": true,
+   "tags": [
+    "Custom"
+   ],
+   "trending": true,
+   "createdAt": "2026-11-23T15:32:44.443295Z"
+  },
+  {
+   "id": "cloud-coasters",
+   "name": "Cloud Coasters — Set of 4",
+   "category": "Home",
+   "price": 650,
+   "mrp": 800,
+   "images": [
+    "media/cloud-coasters-0-ab5073.jpg",
+    "media/cloud-coasters-1-34e10f.jpg"
+   ],
+   "video": "",
+   "height": "11 cm",
+   "width": "11 cm",
+   "stitching": "Round crochet with scalloped edge",
+   "material": "Absorbent cotton yarn",
+   "colour": "Cloud white, mist grey, sand",
+   "care": "Machine wash gentle, tumble dry low",
+   "madeIn": "3–4 days",
+   "description": "Four thick, absorbent coasters that protect your table from hot cups and condensation. Comes tied with a jute ribbon — ready to gift.",
+   "featured": false,
+   "available": true,
+   "tags": [
+    "Gift"
+   ],
+   "trending": false,
+   "createdAt": "2026-11-22T19:32:44.443295Z"
+  },
+  {
+   "id": "marigold-clips",
+   "name": "Marigold Hair Clips — Pair",
+   "category": "Accessories",
+   "price": 350,
+   "mrp": 450,
+   "images": [
+    "media/marigold-clips-0-263b9a.jpg",
+    "media/marigold-clips-1-d4bdbf.jpg"
+   ],
+   "video": "",
+   "height": "6 cm",
+   "width": "6 cm",
+   "stitching": "Crochet flower on alligator clip",
+   "material": "Mercerised cotton yarn",
+   "colour": "Marigold, ivory, sage",
+   "care": "Wipe with a damp cloth",
+   "madeIn": "2–3 days",
+   "description": "A pair of hand-crocheted marigold flowers on smooth alligator clips. Light enough to wear all day, strong enough to hold fine hair.",
+   "featured": false,
+   "available": true,
+   "tags": [],
+   "trending": false,
+   "createdAt": "2026-11-25T07:32:44.443295Z"
+  }
+ ]
+}
