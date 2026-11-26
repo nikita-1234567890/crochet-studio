@@ -53,8 +53,8 @@
    "price": 2450,
    "mrp": 2900,
    "images": [
-    "media/sunshine-tote-0-cc45b9.jpg",
-    "media/sunshine-tote-1-1c2717.jpg"
+    "media/sunshine-tote-0-375e19.jpg",
+    "media/sunshine-tote-1-30efb9.jpg"
    ],
    "video": "",
    "height": "34 cm",
@@ -78,8 +78,8 @@
    "price": 950,
    "mrp": 1200,
    "images": [
-    "media/cuddle-bunny-0-93171c.jpg",
-    "media/cuddle-bunny-1-6819e0.jpg"
+    "media/cuddle-bunny-0-5c1b99.jpg",
+    "media/cuddle-bunny-1-806c2b.jpg"
    ],
    "video": "",
    "height": "22 cm",
@@ -105,8 +105,9 @@
    "price": 2100,
    "mrp": 2600,
    "images": [
-    "media/ivory-cardigan-0-e7af56.jpg",
-    "media/ivory-cardigan-1-e716f6.jpg"
+    "media/ivory-cardigan-0-292536.jpg",
+    "media/ivory-cardigan-1-8d59a2.jpg",
+    "media/ivory-cardigan-2-c2248e.jpg"
    ],
    "video": "",
    "height": "26 cm",
@@ -132,8 +133,9 @@
    "price": 650,
    "mrp": 800,
    "images": [
-    "media/cloud-coasters-0-ab5073.jpg",
-    "media/cloud-coasters-1-34e10f.jpg"
+    "media/cloud-coasters-0-e53eda.jpg",
+    "media/cloud-coasters-1-1d258a.jpg",
+    "media/cloud-coasters-2-6f4c54.jpg"
    ],
    "video": "",
    "height": "11 cm",
@@ -144,12 +146,12 @@
    "care": "Machine wash gentle, tumble dry low",
    "madeIn": "3–4 days",
    "description": "Four thick, absorbent coasters that protect your table from hot cups and condensation. Comes tied with a jute ribbon — ready to gift.",
-   "featured": false,
+   "featured": true,
    "available": true,
    "tags": [
     "Gift"
    ],
-   "trending": false,
+   "trending": true,
    "createdAt": "2026-11-22T19:32:44.443295Z"
   },
   {
