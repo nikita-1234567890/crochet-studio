@@ -391,7 +391,7 @@ const SEED = {
     "Bestseller"
    ],
    "trending": false,
-   "createdAt": "2026-11-26T10:32:44.443295Z"
+   "createdAt": "2026-11-26T13:36:31.569543Z"
   },
   {
    "id": "sunshine-tote",
@@ -416,7 +416,7 @@ const SEED = {
    "available": true,
    "tags": [],
    "trending": false,
-   "createdAt": "2026-11-26T06:32:44.443295Z"
+   "createdAt": "2026-11-26T09:36:31.569543Z"
   },
   {
    "id": "cuddle-bunny",
@@ -443,7 +443,7 @@ const SEED = {
     "Gift"
    ],
    "trending": true,
-   "createdAt": "2026-11-24T09:32:44.443295Z"
+   "createdAt": "2026-11-24T12:36:31.569543Z"
   },
   {
    "id": "ivory-cardigan",
@@ -470,7 +470,7 @@ const SEED = {
     "Custom"
    ],
    "trending": true,
-   "createdAt": "2026-11-23T15:32:44.443295Z"
+   "createdAt": "2026-11-23T18:36:31.569543Z"
   },
   {
    "id": "cloud-coasters",
@@ -497,7 +497,7 @@ const SEED = {
     "Gift"
    ],
    "trending": false,
-   "createdAt": "2026-11-22T19:32:44.443295Z"
+   "createdAt": "2026-11-22T22:36:31.569543Z"
   },
   {
    "id": "marigold-clips",
@@ -522,7 +522,7 @@ const SEED = {
    "available": true,
    "tags": [],
    "trending": false,
-   "createdAt": "2026-11-25T07:32:44.443295Z"
+   "createdAt": "2026-11-25T10:36:31.569543Z"
   }
  ]
 };
@@ -1082,8 +1082,8 @@ function openAdmin() {
   $("#admin").classList.add("on");
   document.body.style.overflow = "hidden";
   ADM.gh = (() => { try { return JSON.parse(localStorage.getItem(LS_GH) || "{}"); } catch (e) { return {}; } })();
-  const host = location.hostname, parts = location.pathname.split("/").filter(Boolean);
-  if (!ADM.gh.owner && /\.github\.io$/.test(host)) { ADM.gh.owner = host.replace(".github.io", ""); ADM.gh.repo = parts[0] || ""; ADM.gh.branch = "main"; }
+  const d = repoDefaults();
+  if (d.locked) { ADM.gh.owner = d.owner; ADM.gh.repo = d.repo; ADM.gh.branch = d.branch; }
   ADM.gh.branch = ADM.gh.branch || "main";
   renderAdmin();
 }
@@ -1175,20 +1175,33 @@ function admSettings() {
   </div>
   <button class="btn primary" data-act="adm-save-settings">Save settings</button>`;
 }
+function repoDefaults() {
+  const host = location.hostname || "";
+  const parts = location.pathname.split("/").filter(Boolean);
+  const m = /^([\w-]+)\.github\.io$/i.exec(host);
+  if (m) return { owner: m[1], repo: (parts[0] || "").replace(/\.git$/, ""), branch: "main", locked: true };
+  return { owner: "", repo: "", branch: "main", locked: false };
+}
 function admPublish() {
   const g = ADM.gh;
   return `
   <div class="card-box">
     <h3>Publish to your website</h3>
     <p class="hint">Your shop is a static site hosted on GitHub Pages. Publishing commits your catalogue (products + photos) straight to your repository, and the live site updates in about a minute.</p>
+    ${repoDefaults().locked ? `
+    <div class="kv"><span>Account</span><b>${esc(g.owner || "")}</b></div>
+    <div class="kv"><span>Repository</span><b>${esc(g.repo || "")}</b></div>
+    <div class="kv"><span>Branch</span><b>${esc(g.branch || "main")}</b></div>
+    <div class="field" style="margin-top:14px"><label>Access token</label><input data-g="token" type="password" value="${esc(g.token||"")}" placeholder="github_pat_…"></div>
+    ` : `
     <div class="two">
-      <div class="field"><label>GitHub username</label><input data-g="owner" value="${esc(g.owner||"")}" placeholder="your-username"></div>
-      <div class="field"><label>Repository</label><input data-g="repo" value="${esc(g.repo||"")}" placeholder="crochet-studio"></div>
+      <div class="field"><label>GitHub username</label><input data-g="owner" value="${esc(g.owner||"")}" placeholder="savan-123"></div>
+      <div class="field"><label>Repository (name only)</label><input data-g="repo" value="${esc(g.repo||"")}" placeholder="crochet-studio"></div>
     </div>
     <div class="two">
       <div class="field"><label>Branch</label><input data-g="branch" value="${esc(g.branch||"main")}"></div>
       <div class="field"><label>Access token</label><input data-g="token" type="password" value="${esc(g.token||"")}" placeholder="github_pat_…"></div>
-    </div>
+    </div>`}
     <p class="hint" style="margin-top:12px">Create a <b>fine-grained token</b> at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Give it access to <b>only this repository</b> with <b>Contents: Read and write</b>. It stays in this browser and is never sent anywhere except github.com.</p>
     <button class="btn primary" data-act="adm-publish" id="pubBtn">Publish now</button>
     <div id="pubLog" style="margin-top:14px;font-size:13px;color:var(--ink-soft)"></div>
@@ -1395,7 +1408,12 @@ async function publish() {
   const g = ADM.gh;
   const log = $("#pubLog"), btn = $("#pubBtn");
   const say = (m, c) => { if (log) log.innerHTML = `<span style="color:${c||"var(--ink-soft)"}">${esc(m)}</span>`; };
-  if (!g.owner || !g.repo || !g.token) return say("Fill in username, repository and token first.", "#c0392b");
+  g.owner = String(g.owner || "").replace(/^@/, "").trim();
+  g.repo = String(g.repo || "").trim().split("/").filter(Boolean).pop() || "";
+  g.repo = g.repo.replace(/\.git$/, "");
+  g.token = String(g.token || "").replace(/\s+/g, "");
+  if (!g.owner || !g.repo || !g.token) return say("Username, repository ane token — trane joiye.", "#c0392b");
+  if (g.token.length < 20) return say("Token khub nano lage che — fari copy karo (khali jagya vagar).", "#c0392b");
   btn.disabled = true; btn.innerHTML = `<span class="spin"></span> Publishing…`;
   const api = p => `https://api.github.com/repos/${g.owner}/${g.repo}${p}`;
   const H = { Authorization: "Bearer " + g.token, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
@@ -1408,7 +1426,15 @@ async function publish() {
   };
   try {
     say("Reading repository…");
-    const ref = await J(api("/git/ref/heads/" + g.branch));
+    let ref;
+    try {
+      ref = await J(api("/git/ref/heads/" + g.branch));
+    } catch (e1) {
+      if (/failed to fetch|networkerror|load failed/i.test(e1.message)) {
+        throw new Error("internet connection check karo, ane token fari paste karo (khali jagya vagar)");
+      }
+      throw e1;
+    }
     const baseSha = ref.object.sha;
     const commit = await J(api("/git/commits/" + baseSha));
     const tree = [];
