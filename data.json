@@ -21,6 +21,50 @@
  },
  "products": [
   {
+   "id": "pxgj1g5d4",
+   "images": [
+    "media/pxgj1g5d4-0-106b33.jpg",
+    "media/pxgj1g5d4-1-22cf19.jpg",
+    "media/pxgj1g5d4-2-20d7d2.jpg"
+   ],
+   "available": true,
+   "featured": false,
+   "name": "Handcrafted Crochet Purple Sunflower Bag Charm / Phone Wristlet (Sunflower Charm)",
+   "category": "Keychains & Charms / Phone & Bag Accessories",
+   "price": 100,
+   "height": "20 cm",
+   "width": "9 cm",
+   "stitching": "Double crochet and single crochet in continuous rounds with picot-tipped pointed petals and a sturdy chained hanging loop",
+   "material": "100% soft cotton/acrylic crochet yarn",
+   "colour": "Deep espresso brown centre with vibrant lavender / violet-purple petals and matching purple strap",
+   "care": "Hand wash gently in cold water with mild soap; air dry flat in shade",
+   "madeIn": "1 Days",
+   "description": "A charming, handmade crochet sunflower charm in a unique violet-purple shade with a rich dark brown centre. Complete with a sturdy chained loop, it works effortlessly as a phone wristlet lanyard, tote bag charm, keychain, or car rearview mirror hanging. Petal colours and strap length can be customised on request.",
+   "createdAt": "2026-11-30T07:09:18.052Z"
+  },
+  {
+   "id": "pxdz6oeiw",
+   "images": [
+    "media/pxdz6oeiw-0-1933a7.jpg",
+    "media/pxdz6oeiw-1-0088bd.jpg",
+    "media/pxdz6oeiw-2-83ccfb.jpg"
+   ],
+   "available": true,
+   "featured": false,
+   "name": "Handcrafted Crochet Twin Strawberry & Blossom Bag Charm (Crochet Strawberry Charm)",
+   "category": "Keychains & Charms / Bag & Car Accessories",
+   "price": 150,
+   "height": "25 cm ",
+   "width": "10 cm",
+   "stitching": "Single crochet (amigurumi style) in continuous rounds for the 3D strawberries, double crochet and petal stitches for the flower and leaves, and a sturdy chained hanging loop",
+   "material": "100% soft cotton/acrylic crochet yarn and hypoallergenic polyfill stuffing",
+   "colour": "Bright crimson red strawberries, lush leaf green stems & foliage, and a crisp white blossom with a sunny yellow centre",
+   "care": "Spot clean gently with cold water and mild soap; air dry flat in shade",
+   "madeIn": "1 Days",
+   "description": "A sweet, cottagecore-inspired handmade crochet bag charm featuring two plump red strawberries dangling beneath a dainty white strawberry blossom and two textured green leaves. Finished with a long, sturdy crochet loop, it ties effortlessly onto tote bags, purses, backpacks, or car rearview mirrors. Berry and flower colours can be customised on request.",
+   "createdAt": "2026-11-30T07:07:19.008Z"
+  },
+  {
    "id": "pwz53jhwy",
    "images": [
     "media/pwz53jhwy-0-98c592.jpg",
