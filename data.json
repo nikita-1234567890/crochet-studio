@@ -21,6 +21,50 @@
  },
  "products": [
   {
+   "id": "pwh9fqkww",
+   "images": [
+    "media/pwh9fqkww-0-2ad032.jpg",
+    "media/pwh9fqkww-1-06ea5c.jpg"
+   ],
+   "available": true,
+   "featured": false,
+   "name": "Handcrafted Crochet Sunflower Phone Charm / Wristlet Lanyard (also doubles as a Bag Charm or Car Hanging)",
+   "category": "Phone Accessories / Keychains & Charms",
+   "price": 100,
+   "mrp": 200,
+   "height": "20 cm",
+   "width": "8 cm",
+   "stitching": "Double crochet and single crochet in continuous rounds with picot-tipped petal edging and a sturdy chained wrist loop",
+   "material": "100% soft acrylic/cotton crochet yarn",
+   "colour": "Deep espresso brown centre with bright marigold / golden yellow petals and matching yellow strap",
+   "care": "Hand wash gently in cold water with mild soap; air dry flat in shade",
+   "madeIn": "2 Days",
+   "description": "A cheerful, handmade crochet sunflower phone charm designed to loop securely around your wrist while holding your phone. Lightweight, soft, and durable, it also works beautifully as a tote bag charm, keychain, or rearview mirror hanging. Flower colours and strap length can be customised on request.",
+   "createdAt": "2026-11-30T06:41:52.646Z"
+  },
+  {
+   "id": "pvv44m0xf",
+   "images": [
+    "media/pvv44m0xf-0-a077de.jpg",
+    "media/pvv44m0xf-1-331f8d.jpg"
+   ],
+   "available": true,
+   "featured": false,
+   "name": "Handcrafted Custom Cricket Jersey, Bat & Ball Keychain (Rohit 45 Edition)",
+   "category": "Keychains / Accessories / Gifting",
+   "price": 150,
+   "mrp": 250,
+   "height": "11",
+   "width": "8",
+   "stitching": "Single crochet and half-double crochet with hand-embroidered player name & jersey number, plus amigurumi-style mini ball and bat",
+   "material": "100% soft acrylic/cotton crochet yarn, polyfill stuffing, and gold-tone metal lobster clasp keyring",
+   "colour": "Royal blue/indigo jersey with bright orange trim & lettering (\"ROHIT 45\"), golden-tan bat with dark brown grip, and red cricket ball with white seam",
+   "care": "Spot clean gently with cold water and mild soap; air dry flat in shade",
+   "madeIn": "1-2",
+   "description": "A fun, handmade crochet cricket keychain featuring a custom \"ROHIT 45\" mini jersey, a detailed crochet bat, and a tiny red cricket ball attached to a sturdy gold-tone lobster clasp. Lightweight and durable, it is the ultimate everyday accessory or gift for cricket lovers. Player name, jersey number, and team colours can be customised on request.",
+   "createdAt": "2026-11-30T06:24:39.334Z"
+  },
+  {
    "id": "boho-bag",
    "name": "Crochet Love Letter & Heart Charm Keychain (suggested based on the design)",
    "category": "Keychains / Accessories",
