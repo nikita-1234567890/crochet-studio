@@ -21,6 +21,52 @@
  },
  "products": [
   {
+   "id": "pwz53jhwy",
+   "images": [
+    "media/pwz53jhwy-0-98c592.jpg",
+    "media/pwz53jhwy-1-5b0920.jpg"
+   ],
+   "available": true,
+   "featured": false,
+   "name": "Handcrafted Crochet Panda Keychain / Bag Charm (Cute Amigurumi Panda)",
+   "category": "Keychains / Toys & Plushies / Gifting",
+   "price": 100,
+   "height": "15 cm",
+   "width": "8 cm",
+   "stitching": "Single crochet (amigurumi style) in continuous rounds with hand-embroidered nose/blush details and a crocheted hanging loop",
+   "material": "100% soft cotton/acrylic crochet yarn, hypoallergenic polyfill stuffing, and plastic safety eyes",
+   "colour": "Classic black and crisp white with subtle pastel pink embroidered cheeks",
+   "care": "Spot clean gently with cold water and mild soap; air dry flat in shade",
+   "madeIn": "2 Days",
+   "description": "An adorable, squishy handmade crochet panda keychain featuring cute rosy cheeks, tiny black ears, and a sturdy crocheted hanging strap. Lightweight and durable, it attaches easily to backpacks, handbags, pouches, or keys, making it a sweet everyday accessory or gift. Strap style and accent colours can be customised on request.",
+   "createdAt": "2026-11-30T06:55:46.831Z",
+   "trending": true
+  },
+  {
+   "id": "pwwu93jp8",
+   "images": [
+    "media/pwwu93jp8-0-dda7f1.jpg",
+    "media/pwwu93jp8-1-fd2bdb.jpg",
+    "media/pwwu93jp8-2-80139b.jpg"
+   ],
+   "available": true,
+   "featured": false,
+   "name": "Handcrafted Crochet Rose Fairy Doll Keychain (Amigurumi Flower Princess Bag Charm)",
+   "category": "Keychains / Toys & Plushies / Gifting",
+   "price": 300,
+   "mrp": 400,
+   "height": "14 cm",
+   "width": "10 cm ",
+   "stitching": "Single crochet (amigurumi style) in continuous rounds for the head and body, double crochet layered petals for the rose skirt, and curly chain-stitch hair ringlets",
+   "material": "100% soft cotton/acrylic crochet yarn, hypoallergenic polyfill stuffing, plastic safety eyes, and silver-tone metal keyring",
+   "colour": "Bright crimson red rose-petal dress & hat, crisp white collar, peach/beige skin tone, and jet-black curly hair",
+   "care": "Spot clean gently with cold water and mild soap; air dry flat in shade",
+   "madeIn": "4 Days",
+   "description": "An enchanting handmade crochet rose-fairy doll keychain featuring curly black hair, a cute red cap, and a voluminous layered skirt shaped like blooming red rose petals. Attached to a sturdy metal keyring with a braided loop, it makes a charming bag charm, keychain, or thoughtful keepsake gift. Dress and hair colours can be customised on request.",
+   "createdAt": "2026-11-30T06:53:59.463Z",
+   "trending": true
+  },
+  {
    "id": "pwh9fqkww",
    "images": [
     "media/pwh9fqkww-0-2ad032.jpg",
@@ -40,7 +86,8 @@
    "care": "Hand wash gently in cold water with mild soap; air dry flat in shade",
    "madeIn": "2 Days",
    "description": "A cheerful, handmade crochet sunflower phone charm designed to loop securely around your wrist while holding your phone. Lightweight, soft, and durable, it also works beautifully as a tote bag charm, keychain, or rearview mirror hanging. Flower colours and strap length can be customised on request.",
-   "createdAt": "2026-11-30T06:41:52.646Z"
+   "createdAt": "2026-11-30T06:41:52.646Z",
+   "trending": true
   },
   {
    "id": "pvv44m0xf",
