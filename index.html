@@ -304,7 +304,7 @@ body.on-product .wa-float{display:none}
 
 <header>
   <div class="nav">
-    <a class="brand" href="#" data-act="home" id="brand"><span class="dot"></span><span id="brandName">crochet_magic</span></a>
+    <a class="brand" href="#" data-act="home" id="brand"><img id="brandLogo" alt="" style="display:none;height:34px;width:auto;border-radius:8px"><span class="dot" id="brandDot"></span><span id="brandName">crochet_magic</span></a>
     <nav class="nav-links">
       <a href="#collection" data-act="scroll" data-to="collection" data-i18n="shop">Shop</a>
       <a href="#about" data-act="scroll" data-to="about" data-i18n="about">About</a>
@@ -391,7 +391,7 @@ const SEED = {
     "Bestseller"
    ],
    "trending": false,
-   "createdAt": "2026-11-26T13:36:31.569543Z"
+   "createdAt": "2026-12-01T12:32:14.376564Z"
   },
   {
    "id": "sunshine-tote",
@@ -416,7 +416,7 @@ const SEED = {
    "available": true,
    "tags": [],
    "trending": false,
-   "createdAt": "2026-11-26T09:36:31.569543Z"
+   "createdAt": "2026-12-01T08:32:14.376564Z"
   },
   {
    "id": "cuddle-bunny",
@@ -443,7 +443,7 @@ const SEED = {
     "Gift"
    ],
    "trending": true,
-   "createdAt": "2026-11-24T12:36:31.569543Z"
+   "createdAt": "2026-11-29T11:32:14.376564Z"
   },
   {
    "id": "ivory-cardigan",
@@ -470,7 +470,7 @@ const SEED = {
     "Custom"
    ],
    "trending": true,
-   "createdAt": "2026-11-23T18:36:31.569543Z"
+   "createdAt": "2026-11-28T17:32:14.376564Z"
   },
   {
    "id": "cloud-coasters",
@@ -497,7 +497,7 @@ const SEED = {
     "Gift"
    ],
    "trending": false,
-   "createdAt": "2026-11-22T22:36:31.569543Z"
+   "createdAt": "2026-11-27T21:32:14.376564Z"
   },
   {
    "id": "marigold-clips",
@@ -522,7 +522,7 @@ const SEED = {
    "available": true,
    "tags": [],
    "trending": false,
-   "createdAt": "2026-11-25T10:36:31.569543Z"
+   "createdAt": "2026-11-30T09:32:14.376564Z"
   }
  ]
 };
@@ -599,15 +599,20 @@ async function boot() {
   try { local = JSON.parse(localStorage.getItem(LS_STATE) || "null"); } catch (e) {}
   ST.data = (local && local.data) ? local.data : clone(SEED);
   ST.dirty = !!(local && local.dirty);
-  render();
+  const hasLocal = !!(local && local.data);
+  if (hasLocal || location.protocol === "file:") {
+    render();
+  } else {
+    $("#app").innerHTML = '<div style="padding:130px 20px;text-align:center;color:var(--ink-faint);font-size:14px;letter-spacing:.02em">Loading the collection…</div>';
+  }
   const got = await fetchCatalogue();
   if (got) {
     const d = got.d;
     ST.remote = true;
     if (!ST.dirty) { ST.data = d; save(); }
     else { ST.data.settings = Object.assign({}, d.settings, { pin: ST.data.settings.pin }); }
-    render();
   }
+  render();
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
@@ -618,7 +623,7 @@ function absolutise(d, base) {
   if (!base) return d;
   const fix = s => (s && !/^(https?:|data:)/.test(s)) ? base + s.replace(/^\.?\//, "") : s;
   (d.products || []).forEach(p => { p.images = (p.images || []).map(fix); p.video = fix(p.video); });
-  if (d.settings) { d.settings.hero = fix(d.settings.hero); d.settings.about = fix(d.settings.about); }
+  if (d.settings) { d.settings.hero = fix(d.settings.hero); d.settings.about = fix(d.settings.about); d.settings.logo = fix(d.settings.logo); }
   return d;
 }
 async function fetchCatalogue() {
@@ -821,6 +826,8 @@ function productView(id) {
 
 function render() {
   const s = ST.data.settings;
+  const prevRoute = UI._lastRoute;
+  const prevY = window.scrollY || window.pageYOffset || 0;
   $("#brandName").textContent = s.brand || "Nikita Crochet";
   $("#footBrand").textContent = s.brand || "Nikita Crochet";
   document.title = (s.brand || "Nikita Crochet") + " — " + (s.tagline || "Handmade crochet");
@@ -829,6 +836,12 @@ function render() {
   document.querySelectorAll('[data-act="wa"]').forEach(a => { a.href = waLink(); a.target = "_blank"; a.rel = "noopener"; });
   const ig = igHref();
   document.querySelectorAll('[data-act="ig"]').forEach(a => { a.href = ig || "#"; if (ig) { a.target = "_blank"; a.rel = "noopener"; } });
+  const lg = s.logo || "";
+  const bl = document.getElementById("brandLogo"), bd = document.getElementById("brandDot");
+  if (bl && bd) {
+    if (lg) { if (bl.getAttribute("src") !== lg) bl.src = lg; bl.style.display = ""; bd.style.display = "none"; }
+    else { bl.style.display = "none"; bd.style.display = ""; }
+  }
   const fo = document.getElementById("footOwner"); if (fo) fo.textContent = s.owner ? "by " + s.owner : "";
   const fiw = document.getElementById("footIgWrap"); if (fiw) fiw.style.display = ig ? "" : "none";
 
@@ -836,7 +849,13 @@ function render() {
   document.body.classList.toggle("on-product", UI.route === "product");
   if (UI.route === "product") app.innerHTML = productView(UI.pid);
   else app.innerHTML = homeView();
-  if (UI.noScroll) { UI.noScroll = false; } else { window.scrollTo({ top: 0, behavior: "instant" in document.documentElement.style ? "instant" : "auto" }); }
+  if (UI._lastRoute !== UI.route) {
+    window.scrollTo(0, 0);
+  } else {
+    window.scrollTo(0, prevY);
+  }
+  UI.noScroll = false;
+  UI._lastRoute = UI.route;
   clearInterval(heroTimer);
   if (UI.route === "home") {
     const q = $("#q");
@@ -993,7 +1012,9 @@ document.addEventListener("click", e => {
   }
   const act = el.dataset.act;
   if (act === "home") {
-    e.preventDefault(); UI.route = "home"; history.replaceState(null, "", location.pathname); render();
+    e.preventDefault();
+    if (UI.route === "product") UI.pendingScroll = "collection";
+    UI.route = "home"; history.replaceState(null, "", location.pathname); render();
     logoTaps++; clearTimeout(logoTapTimer);
     logoTapTimer = setTimeout(() => { logoTaps = 0; }, 1800);
     if (logoTaps >= 5) { logoTaps = 0; askPin(); }
@@ -1009,7 +1030,8 @@ document.addEventListener("click", e => {
     if (st) st.innerHTML = heroStageHTML(UI.heroList || []);
     startHeroRotation();
   }
-  else if (act === "ig") { const u = igHref(); if (u) window.open(u, "_blank"); else toast("Instagram link Studio ma add karo"); }
+  else if (act === "wa") { e.preventDefault(); window.open(waLink(), "_blank"); }
+  else if (act === "ig") { e.preventDefault(); const u = igHref(); if (u) window.open(u, "_blank"); else toast("Instagram link Studio ma add karo"); }
   else if (act === "lang") { UI.lang = el.dataset.l; render(); }
   else if (act === "q+") { UI.qty = Math.min(99, UI.qty + 1); render(); }
   else if (act === "q-") { UI.qty = Math.max(1, UI.qty - 1); render(); }
@@ -1082,8 +1104,8 @@ function openAdmin() {
   $("#admin").classList.add("on");
   document.body.style.overflow = "hidden";
   ADM.gh = (() => { try { return JSON.parse(localStorage.getItem(LS_GH) || "{}"); } catch (e) { return {}; } })();
-  const d = repoDefaults();
-  if (d.locked) { ADM.gh.owner = d.owner; ADM.gh.repo = d.repo; ADM.gh.branch = d.branch; }
+  const host = location.hostname, parts = location.pathname.split("/").filter(Boolean);
+  if (!ADM.gh.owner && /\.github\.io$/.test(host)) { ADM.gh.owner = host.replace(".github.io", ""); ADM.gh.repo = parts[0] || ""; ADM.gh.branch = "main"; }
   ADM.gh.branch = ADM.gh.branch || "main";
   renderAdmin();
 }
@@ -1135,6 +1157,13 @@ function admSettings() {
   const s = ST.data.settings;
   return `
   <div class="card-box">
+    <h3>Your logo</h3>
+    <p class="hint">Header ma dot ni jagya e tamaru logo dekhase. PNG (transparent background) sauthi saru lage.</p>
+    <div class="imgs" id="logoPrev">${s.logo ? `<div class="imgslot" style="width:120px;height:80px;background:#fff"><img src="${esc(s.logo)}" style="object-fit:contain"><button class="x" data-act="adm-rmlogo">✕</button></div>` : `<div style="font-size:13px;color:var(--ink-faint);padding:8px 0">Atyare koi logo nathi — chhoto terracotta dot dekhay che.</div>`}</div>
+    <label class="uploader"><input type="file" id="logoInput" accept="image/*">+ Logo upload karo</label>
+    <p class="hint" style="margin:8px 0 0">Upload karya pachhi <b>Publish</b> karvu — pachhi badha ne dekhase.</p>
+  </div>
+  <div class="card-box">
     <h3>Shop identity</h3><p class="hint">Shown in the header, hero and footer.</p>
     <div class="two">
       <div class="field"><label>Brand name</label><input data-s="brand" value="${esc(s.brand)}"></div>
@@ -1175,33 +1204,20 @@ function admSettings() {
   </div>
   <button class="btn primary" data-act="adm-save-settings">Save settings</button>`;
 }
-function repoDefaults() {
-  const host = location.hostname || "";
-  const parts = location.pathname.split("/").filter(Boolean);
-  const m = /^([\w-]+)\.github\.io$/i.exec(host);
-  if (m) return { owner: m[1], repo: (parts[0] || "").replace(/\.git$/, ""), branch: "main", locked: true };
-  return { owner: "", repo: "", branch: "main", locked: false };
-}
 function admPublish() {
   const g = ADM.gh;
   return `
   <div class="card-box">
     <h3>Publish to your website</h3>
     <p class="hint">Your shop is a static site hosted on GitHub Pages. Publishing commits your catalogue (products + photos) straight to your repository, and the live site updates in about a minute.</p>
-    ${repoDefaults().locked ? `
-    <div class="kv"><span>Account</span><b>${esc(g.owner || "")}</b></div>
-    <div class="kv"><span>Repository</span><b>${esc(g.repo || "")}</b></div>
-    <div class="kv"><span>Branch</span><b>${esc(g.branch || "main")}</b></div>
-    <div class="field" style="margin-top:14px"><label>Access token</label><input data-g="token" type="password" value="${esc(g.token||"")}" placeholder="github_pat_…"></div>
-    ` : `
     <div class="two">
-      <div class="field"><label>GitHub username</label><input data-g="owner" value="${esc(g.owner||"")}" placeholder="savan-123"></div>
-      <div class="field"><label>Repository (name only)</label><input data-g="repo" value="${esc(g.repo||"")}" placeholder="crochet-studio"></div>
+      <div class="field"><label>GitHub username</label><input data-g="owner" value="${esc(g.owner||"")}" placeholder="your-username"></div>
+      <div class="field"><label>Repository</label><input data-g="repo" value="${esc(g.repo||"")}" placeholder="crochet-studio"></div>
     </div>
     <div class="two">
       <div class="field"><label>Branch</label><input data-g="branch" value="${esc(g.branch||"main")}"></div>
       <div class="field"><label>Access token</label><input data-g="token" type="password" value="${esc(g.token||"")}" placeholder="github_pat_…"></div>
-    </div>`}
+    </div>
     <p class="hint" style="margin-top:12px">Create a <b>fine-grained token</b> at GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens. Give it access to <b>only this repository</b> with <b>Contents: Read and write</b>. It stays in this browser and is never sent anywhere except github.com.</p>
     <button class="btn primary" data-act="adm-publish" id="pubBtn">Publish now</button>
     <div id="pubLog" style="margin-top:14px;font-size:13px;color:var(--ink-soft)"></div>
@@ -1246,12 +1262,12 @@ function productForm(p) {
     </div>
     <div class="field"><label>Photos</label>
       <div class="imgs" id="imgs">${slots}</div>
-      <label class="uploader"><input type="file" id="imgInput" accept="image/*" multiple>＋ Add photos from your gallery</label>
+      <label class="uploader"><input type="file" id="imgInput" accept="image/*" multiple>+ Add photos from your gallery</label>
       <p class="hint" style="margin:8px 0 0">Photos are resized to 1400 px and compressed automatically, so the site stays fast.</p>
     </div>
     <div class="field"><label>Video (optional)</label>
       <div class="imgs" id="vids">${e.video ? `<div class="imgslot"><video src="${esc(e.video)}" muted></video><button class="x" data-act="adm-rmvid">✕</button></div>` : ""}</div>
-      <label class="uploader"><input type="file" id="vidInput" accept="video/*">＋ Upload a short video (under 12 MB)</label>
+      <label class="uploader"><input type="file" id="vidInput" accept="video/*">+ Upload a short video (under 12 MB)</label>
       <div class="field" style="margin-top:10px"><label>…or paste a YouTube / video link</label><input data-f="video" value="${esc(e.video||"")}" placeholder="https://youtu.be/…"></div>
     </div>
     <div class="two">
@@ -1306,6 +1322,23 @@ function productForm(p) {
     ADM.editing.video = d; productForm(ADM.editing);
   });
 }
+function shrinkLogo(file, max = 420) {
+  return new Promise(res => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const sc = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * sc));
+      c.height = Math.max(1, Math.round(img.height * sc));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/png"));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    img.src = url;
+  });
+}
 function shrinkImage(file, max = 1400, q = 0.82) {
   return new Promise(res => {
     const url = URL.createObjectURL(file);
@@ -1329,6 +1362,7 @@ function adminAction(act, el) {
   if (act === "adm-close") return closeAdmin();
   if (act === "adm-tab") { ADM.tab = el.dataset.tab; renderAdmin(); return; }
   if (act === "adm-goto-publish") { ADM.tab = "publish"; renderAdmin(); return; }
+  if (act === "adm-rmlogo") { delete ST.data.settings.logo; ST.dirty = true; save(); renderAdmin(); toast("Logo kaadhi lidhu — Publish karo"); return; }
   if (act === "adm-trend") { const pr = ST.data.products[i]; pr.trending = !pr.trending; ST.dirty = true; save(); renderAdmin(); toast(pr.trending ? "Trending par mukayu" : "Trending mathi kaadhyu"); return; }
   if (act === "adm-resetpin") { if (!confirm("Change Studio PIN?")) return; localStorage.removeItem(PIN_KEY); sessionStorage.removeItem("nc_auth"); closeSheet(); setPinSheet(); return; }
   if (act === "adm-new") return productForm({ id: "", images: [], available: true, featured: false });
@@ -1372,6 +1406,14 @@ function adminAction(act, el) {
   if (act === "adm-publish") return publish();
 }
 function wireAdmin() {
+  const li = $("#logoInput");
+  if (li) li.addEventListener("change", async ev => {
+    const f = ev.target.files[0]; if (!f) return;
+    toast("Logo taiyar thai rahyu…");
+    const d = await shrinkLogo(f);
+    if (!d) { toast("Aa image na khuli"); return; }
+    ST.data.settings.logo = d; ST.dirty = true; save(); renderAdmin(); toast("Logo set — have Publish karo");
+  });
   const imp = $("#importFile");
   if (imp) imp.addEventListener("change", ev => {
     const f = ev.target.files[0]; if (!f) return;
@@ -1408,12 +1450,7 @@ async function publish() {
   const g = ADM.gh;
   const log = $("#pubLog"), btn = $("#pubBtn");
   const say = (m, c) => { if (log) log.innerHTML = `<span style="color:${c||"var(--ink-soft)"}">${esc(m)}</span>`; };
-  g.owner = String(g.owner || "").replace(/^@/, "").trim();
-  g.repo = String(g.repo || "").trim().split("/").filter(Boolean).pop() || "";
-  g.repo = g.repo.replace(/\.git$/, "");
-  g.token = String(g.token || "").replace(/\s+/g, "");
-  if (!g.owner || !g.repo || !g.token) return say("Username, repository ane token — trane joiye.", "#c0392b");
-  if (g.token.length < 20) return say("Token khub nano lage che — fari copy karo (khali jagya vagar).", "#c0392b");
+  if (!g.owner || !g.repo || !g.token) return say("Fill in username, repository and token first.", "#c0392b");
   btn.disabled = true; btn.innerHTML = `<span class="spin"></span> Publishing…`;
   const api = p => `https://api.github.com/repos/${g.owner}/${g.repo}${p}`;
   const H = { Authorization: "Bearer " + g.token, Accept: "application/vnd.github+json", "Content-Type": "application/json" };
@@ -1426,15 +1463,7 @@ async function publish() {
   };
   try {
     say("Reading repository…");
-    let ref;
-    try {
-      ref = await J(api("/git/ref/heads/" + g.branch));
-    } catch (e1) {
-      if (/failed to fetch|networkerror|load failed/i.test(e1.message)) {
-        throw new Error("internet connection check karo, ane token fari paste karo (khali jagya vagar)");
-      }
-      throw e1;
-    }
+    const ref = await J(api("/git/ref/heads/" + g.branch));
     const baseSha = ref.object.sha;
     const commit = await J(api("/git/commits/" + baseSha));
     const tree = [];
@@ -1464,7 +1493,7 @@ async function publish() {
         }
       }
     }
-    for (const key of ["hero", "about"]) {
+    for (const key of ["hero", "about", "logo"]) {
       const src = data.settings[key];
       if (src && src.startsWith("data:")) {
         const sd = splitDataUrl(src);
