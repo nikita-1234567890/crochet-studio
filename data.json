@@ -21,6 +21,29 @@
  },
  "products": [
   {
+   "id": "ptlu0ormo",
+   "images": [
+    "media/ptlu0ormo-0-75b6be.jpg",
+    "media/ptlu0ormo-1-3d8ec1.jpg",
+    "media/ptlu0ormo-2-4119e3.jpg"
+   ],
+   "available": true,
+   "featured": false,
+   "name": "Handcrafted Crochet Mini Potted Twin Roses (Desktop Flower Decor)",
+   "category": "Flowers & Plants",
+   "price": 250,
+   "video": "media/ptlu0ormo-video-442bf6.mp4",
+   "height": "15 cm",
+   "width": "11 cm",
+   "stitching": "Single crochet (amigurumi style) for the stuffed mini pot and soil base, rolled double-crochet spiral petals for the roses, and wire-reinforced stems and leaves",
+   "material": "100% soft cotton/acrylic crochet yarn, hypoallergenic polyfill stuffing, and floral wire",
+   "colour": "Cream white rose and deep crimson red rose, dark forest green stems & leaves, dark espresso brown soil, and warm beige/tan pot",
+   "care": "Dust gently with a soft dry brush and keep away from direct moisture; do not wash with water",
+   "madeIn": "4 Days",
+   "description": "A charming, zero-maintenance handmade crochet potted plant featuring two blooming roses—one classic cream white and one vibrant red—set in a cute stuffed mini pot. With shapeable wire-supported stems and lush green leaves, it brings everlasting warmth to study desks, office tables, bookshelves, or car dashboards. Rose and pot colours can be customised on request.",
+   "createdAt": "2026-12-01T14:56:59.448Z"
+  },
+  {
    "id": "pxgj1g5d4",
    "images": [
     "media/pxgj1g5d4-0-106b33.jpg",
